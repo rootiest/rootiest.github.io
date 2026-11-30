@@ -44,7 +44,7 @@ def build():
                       for g in services.GROUPS)
     main += (f'\n    <p class="note">Every service is watched on the <a href="{config.STATUS_URL}/">status page</a> '
              "and backed up, encrypted, several times a day. What each service keeps is in the "
-             '<a href="/privacy/services">privacy notice</a>.</p>\n')
+             f'<a href="{config.PRIVACY_URL}services/">privacy notice</a>.</p>\n')
     return {"services/index.html": layout(
         "Rootiest Services", "Self-hosted, privacy-respecting services run by Rootiest Solutions, "
         "all behind one RootiestID sign-in.", "/services/", main, nav="Services")}

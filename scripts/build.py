@@ -5,17 +5,18 @@
 
 Usage: python3 scripts/build.py [OUTPUT_DIR]
 
-Content lives in scripts/sitegen/data/ (services, projects, contacts) and
-content/legal/ (policy text). Never edit the generated .html files in site/.
+Content lives in scripts/sitegen/data/ (services, projects, contacts). The privacy
+notices and the Terms of Service are on rootiest.fyi (config.PRIVACY_URL, TERMS_URL).
+Never edit the generated .html files in site/.
 """
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from sitegen.pages import contact, home, legal, not_found, projects, redirects, services, sitemap  # noqa: E402
+from sitegen.pages import contact, home, not_found, projects, redirects, services, sitemap  # noqa: E402
 
-GENERATED = (home, services, projects, contact, legal, not_found, redirects, sitemap)
+GENERATED = (home, services, projects, contact, not_found, redirects, sitemap)
 
 
 def main():

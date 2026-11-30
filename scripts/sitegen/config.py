@@ -18,9 +18,11 @@ STATUS_URL = "https://status.rootiest.dev"
 SUPPORT_URL = "https://support.rootiest.dev"
 DISCORD_INVITE = "https://discord.gg/48dqz7gwVX"
 
-# Paths on rootiest.com served from other repositories' published pages, not from site/.
-# /privacy/ is the privacy repository (git.rootiest.dev/rootiest/privacy), also at pages.rootiest.fyi/privacy/.
-MOUNTED = ("/privacy/",)
+# The privacy notices and the Terms of Service, on the docs hub (git.rootiest.dev/rootiest/rootiest-fyi). The old
+# addresses here (/privacy/..., /tos/, /terms/) redirect there: Caddy for all of them, and pages/redirects.py for /tos/ and
+# /terms/ as well.
+PRIVACY_URL = "https://rootiest.fyi/privacy/"
+TERMS_URL = "https://rootiest.fyi/terms/"
 
 # (path, label) in the header navigation; external entries are absolute URLs.
 NAV = [
@@ -36,8 +38,8 @@ FOOTER_LINKS = [
     ("/services/", "Services"),
     ("/projects/", "Projects"),
     ("/contact/", "Contact"),
-    ("/privacy/", "Privacy"),
-    ("/tos/", "Terms"),
+    (PRIVACY_URL, "Privacy"),
+    (TERMS_URL, "Terms"),
     (STATUS_URL + "/", "Status"),
     (SOURCE_URL, "Source"),
 ]
