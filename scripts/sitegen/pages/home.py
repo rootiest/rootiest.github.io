@@ -18,7 +18,7 @@ HOW = [
      'through the <a href="https://support.rootiest.dev/">support desk</a>.'),
     ("server", "Our servers, your data",
      "No ads, no trackers, nothing sold. Services run on servers we manage, are watched around the clock "
-     'and backed up encrypted off-site. <a href="/privacy/">How we handle data</a>.'),
+     'and backed up encrypted off-site. <a href="' + config.PRIVACY_URL + '">How we handle data</a>.'),
 ]
 
 

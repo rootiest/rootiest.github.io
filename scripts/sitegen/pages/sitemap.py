@@ -3,7 +3,7 @@
 """sitemap.xml for search engines."""
 from .. import config
 
-URLS = ("/", "/services/", "/projects/", "/contact/", "/privacy/", "/tos/")
+URLS = ("/", "/services/", "/projects/", "/contact/")
 
 
 def build():

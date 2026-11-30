@@ -14,9 +14,6 @@ Fails (exit 1) when:
     (redirect pages need only a title and canonical);
   - an in-page #fragment has no matching id;
   - an .html file in site/ is not one build.py generates (a stale page).
-
-Links into config.MOUNTED (paths another repository publishes, such as
-/privacy/) are not checked here: those files are not in site/.
 """
 import filecmp
 import re
@@ -29,8 +26,6 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
-sys.path.insert(0, str(ROOT / "scripts"))
-from sitegen.config import MOUNTED  # noqa: E402
 
 
 class Page(HTMLParser):
@@ -68,8 +63,6 @@ def target(ref, page):
     if u.scheme or ref.startswith(("//", "mailto:", "bitcoin:")):
         return None
     path = unquote(u.path)
-    if path.startswith(MOUNTED) or path + "/" in MOUNTED:
-        return None
     if not path:
         return page
     base = SITE if path.startswith("/") else page.parent

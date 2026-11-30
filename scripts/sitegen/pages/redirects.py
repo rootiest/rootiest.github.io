@@ -7,7 +7,8 @@ from ..html.redirect_page import redirect_page
 # path -> (target, title)
 REDIRECTS = {
     "services.html": ("/services/", "Rootiest Services"),
-    "terms/index.html": ("/tos/", "Terms of Service"),
+    "tos/index.html": (config.TERMS_URL, "Terms of Service"),
+    "terms/index.html": (config.TERMS_URL, "Terms of Service"),
     "discord.html": (config.DISCORD_INVITE, "Rootiest Discord invite"),
     "discord/index.html": (config.DISCORD_INVITE, "Rootiest Discord invite"),
 }
