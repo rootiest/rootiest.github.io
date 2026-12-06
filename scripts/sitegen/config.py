@@ -9,7 +9,7 @@ SOURCE_URL = "https://git.rootiest.dev/rootiest/rootiest.com"
 OG_IMAGE = SITE_URL + "/img/banner.png?v=2"
 OG_IMAGE_ALT = "Rootiest Solutions: self-hosted, privacy-respecting services and open-source tools"
 
-ENTITY = "Rootiest Solutions LLC"
+ENTITY = "Rootiest Solutions"
 YEAR = 2026
 CONTACT_EMAIL = "chris@rootiest.com"
 
