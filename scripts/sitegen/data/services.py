@@ -22,15 +22,30 @@ START = Group("Start here", "red", (
     Item("Support Desk", "https://support.rootiest.dev", "life-buoy",
          "Report a problem, ask a question or request access, and follow your tickets.",
          ("support.rootiest.dev",), "public", True),
-    Item("Status for Android", "https://git.rootiest.dev/rootiest/rootiest-status-android", "smartphone",
+    Item("Status for Android", "https://rootiest.fyi/apps/#status", "smartphone",
          "Native app for the status page, with a home-screen widget and outage notifications.",
          ("Android app",), "public", True),
+    Item("Docs", "https://rootiest.fyi", "book-open",
+         "Guides, cheatsheets, icons and shared files for the Rootiest services, all in one place.",
+         ("rootiest.fyi",), "public", True),
+    Item("Rootiest Apps", "https://rootiest.fyi/apps/", "package",
+         "Install the Rootiest Android apps from Google Play or with Obtainium, and join the testing groups.",
+         ("rootiest.fyi/apps",), "public", True),
 ))
 
 # ╭──────────────────────────────────────────────────────────╮
 # │                      Communication                       │
 # ╰──────────────────────────────────────────────────────────╯
 COMMUNICATION = Group("Communication &amp; AI", "mauve", (
+    Item("Rootiest Mail", "https://webmail.rootiest.dev", "mail",
+         "Email at your own @rootiest.org address, with webmail, OpenPGP encryption, calendars and contacts.",
+         ("webmail.rootiest.dev",), "members", True),
+    Item("Mail Guide", "https://email.rootiest.fyi", "file-text",
+         "How to sign in to Rootiest Mail, read it on the web and set it up in your mail apps.",
+         ("email.rootiest.fyi",), "public", True),
+    Item("Mail for Android", "https://rootiest.fyi/apps/#mail", "smartphone",
+         "Native mail app that signs in with RootiestID, with push notifications and the Rootiest theme.",
+         ("Android app",), "members", True),
     Item("Chat", "https://chat.rootiest.dev", "messages-square",
          "Team chat with channels, threads, file sharing and mobile apps, powered by Mattermost.",
          ("chat.rootiest.dev",), "members", True),
@@ -55,6 +70,9 @@ NOTES = Group("Notes &amp; knowledge", "yellow", (
     Item("Notes", "https://notes.rootiest.com", "notebook-pen",
          "Quick notes and memos you can keep private or share, powered by Memos.",
          ("notes.rootiest.com",), "public", True),
+    Item("Notes for Android", "https://rootiest.fyi/apps/#notes", "smartphone",
+         "Native app for Rootiest Notes, a branded build of Moe Memos.",
+         ("Android app",), "public", True),
     Item("Joplin Sync", "https://joplin.rootiest.com", "notebook",
          "Sync server for the Joplin note-taking apps on every device.",
          ("joplin.rootiest.com",), "members", True),
@@ -79,6 +97,12 @@ FILES = Group("Files &amp; media", "blue", (
     Item("Pages", "https://pages.rootiest.fyi", "globe",
          "Static sites, cheatsheets and published docs for Rootiest projects.",
          ("pages.rootiest.fyi",), "public", True),
+    Item("Icons", "https://icons.rootiest.fyi", "shapes",
+         "The Rootiest logo and service icons: search, preview, recolour and download them.",
+         ("icons.rootiest.fyi",), "public", True),
+    Item("Icons for Android", "https://rootiest.fyi/apps/#icons", "smartphone",
+         "Browse the Rootiest icons and render any of them, or an icon of your own, on your phone.",
+         ("Android app",), "public", True),
 ))
 
 # ╭──────────────────────────────────────────────────────────╮
@@ -114,4 +138,4 @@ SECURITY = Group("Security", "peach", (
 GROUPS = (START, COMMUNICATION, NOTES, FILES, DEV, SECURITY)
 
 # Shown on the home page, in this order.
-FEATURED = ("Photos", "Chat", "Password Vault", "Gists", "Git", "Notes")
+FEATURED = ("Photos", "Chat", "Password Vault", "Rootiest Mail", "Git", "Notes")
