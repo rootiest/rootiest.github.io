@@ -7,8 +7,8 @@
 # root-relative links). Heracles copies the pages tree from Atlas every five
 # minutes, so the site survives a failover.
 #
-# Runs on Gitea only: the atlas runner's "pages" label is a container job
-# that may mount the Caddy web root (the runner's only valid_volumes entry).
+# Runs on Gitea only, on Prometheus's runner: it pipes the built tree over SSH to Atlas, whose
+# pages-publish key may run only pages-receive, which swaps it in (rootiest-infra docs/pages-publish.md).
 # GitHub sees this file through the mirror; the guard skips it there.
 name: Pages
 
@@ -23,11 +23,8 @@ on:
 jobs:
   publish:
     if: github.server_url != 'https://github.com'
-    runs-on: pages
-    container:
-      image: docker.gitea.com/runner-images:ubuntu-latest
-      volumes:
-        - /home/rootiest/docker/caddy/pages:/pages
+    # Prometheus's runner: its job containers reach Atlas over the tailnet (rootiest-infra docs/pages-publish.md)
+    runs-on: prometheus
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -37,20 +34,23 @@ jobs:
 
       - name: Publish
         shell: bash
+        env:
+          PAGES_SSH_KEY: ${{ secrets.PAGES_SSH_KEY }}
+          PAGES_KNOWN_HOSTS: ${{ vars.PAGES_KNOWN_HOSTS }}
         run: |
-          dest="/pages/${GITHUB_REPOSITORY#*/}"
+          site="${GITHUB_REPOSITORY#*/}"
           # Stage the whole tree, then swap it in, so the site never shows a
           # half-copied state and files removed from site/ disappear.
-          stage="$(mktemp -d /pages/.stage.XXXXXX)"
+          stage="$(mktemp -d)"
           trap 'rm -rf "$stage"' EXIT
           cp -a site/. "$stage/"
           find "$stage" -type d -exec chmod 755 {} +
           find "$stage" -type f -exec chmod 644 {} +
-          # Files belong to the server user (uid 1000), not the job's root.
-          chown -R 1000:1000 "$stage"
-          # Hidden unique name: "<repo>.old" could be another live site.
-          old="$(mktemp -u /pages/.old.XXXXXX)"
-          [ -e "$dest" ] && mv "$dest" "$old"
-          mv "$stage" "$dest"
-          rm -rf "$old"
+          # Atlas's pages-publish key may run only pages-receive, which swaps the tree in as pages/<site>/ (rootiest-infra docs/pages-publish.md).
+          key="$(mktemp)" hosts="$(mktemp)"
+          trap 'rm -rf "$stage" "$key" "$hosts"' EXIT
+          printf '%s\n' "$PAGES_SSH_KEY" >"$key"
+          printf '%s\n' "$PAGES_KNOWN_HOSTS" >"$hosts"
+          tar -C "$stage" -czf - . | ssh -i "$key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$hosts" rootiest@100.113.47.58 publish "$site"
           echo "https://pages.rootiest.fyi/${GITHUB_REPOSITORY#*/}/"
